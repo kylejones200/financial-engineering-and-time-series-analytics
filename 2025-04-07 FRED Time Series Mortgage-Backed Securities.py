@@ -3,6 +3,7 @@
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
 import datetime
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -15,6 +16,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
 from statsmodels.tsa.arima.model import ARIMA
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
 
 class KolmogorovArnoldNetwork(nn.Module):
     def __init__(self, input_dim, hidden_dim, output_dim):
@@ -25,21 +28,6 @@ class KolmogorovArnoldNetwork(nn.Module):
     def forward(self, x):
         h = torch.tanh(self.decomposition(x))
         return self.aggregation(h)
-
-
-def minimalist_plot_setup():
-    plt.rcParams.update(
-        {
-            "font.family": "serif",
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.spines.left": True,
-            "axes.spines.bottom": True,
-            "axes.labelsize": 12,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
-        }
-    )
 
 
 def set_the_date_range() -> None:
@@ -298,7 +286,6 @@ def notebook_step_005() -> None:
 
 
 def minimalist_style_configuration_inspired_by_edwar() -> None:
-    minimalist_plot_setup()
     plt.figure(figsize=(8, 5))
     plt.plot(y_test_actual, label="Actual", linewidth=1.2)
     plt.plot(predictions_kan, label="Predicted (KAN)", linestyle="--", linewidth=1.2)
@@ -328,7 +315,6 @@ def minimalist_style_configuration_inspired_by_edwar() -> None:
     future_dates = pd.date_range(
         start=last_date + pd.DateOffset(months=1), periods=steps_ahead, freq="MS"
     )
-    minimalist_plot_setup()
     plt.figure(figsize=(8, 5))
     plt.plot(df["date"], df["value"], label="Historical", linewidth=1.2)
     plt.plot(
