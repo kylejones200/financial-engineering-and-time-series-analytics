@@ -103,6 +103,7 @@ def main():
     model_fit = model.fit()
     logger.info(model_fit.summary())
 
+    np.random.seed(42)
     X_train = np.random.rand(100, 10, 1).astype(np.float32)
     y_train = np.random.rand(100, 1).astype(np.float32)
     lstm = _LSTMForecaster(n_features=1, hidden=50, output_size=1, n_layers=2)
